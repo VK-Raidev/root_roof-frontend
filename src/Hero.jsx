@@ -5,7 +5,7 @@ export default function Hero() {
     <section className="hero" id="home">
   <div className="wrap">
     <div className="hero-content">
-      <div className="eyebrow">Terrace Garden Design · Installation · Care</div>
+      <div className="eyebrow">Natural Living · Organic Gardening · Healthy Harvest</div>
       <h1>मिट्टी का अमृत,<br />प्रकृति का उपहार।</h1>
       <p>Transform unused terrace space into a beautiful, productive and peaceful garden. From natural design to complete installation — we bring your green vision to life.</p>
       <div className="hero-actions">
