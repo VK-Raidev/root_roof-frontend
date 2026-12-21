@@ -14,7 +14,7 @@ export default function Services() {
     <div className="main-service-banner">
       <div className="banner-icon">🌿</div>
       <div>
-        <h3>Main Service: Terrace Garden Design & Installation</h3>
+        <h3>Service: Terrace Garden Design & Installation</h3>
         <p>All the services listed below are <strong>included within</strong> our Terrace Garden Design & Installation package. We plan, design, install and support your rooftop garden as one complete project — so you get everything coordinated, practical and ready to enjoy.</p>
       </div>
     </div>
@@ -31,7 +31,7 @@ export default function Services() {
             <li>Sunlight, wind & lifestyle planning</li>
             <li>Clear zone plan for plants & seating</li>
           </ul>
-          <span className="included-tag">Part of main service</span>
+          <span className="included-tag">Part of Service</span>
         </div>
       </article>
 
@@ -45,7 +45,7 @@ export default function Services() {
             <li>Planters, beds & zones set in place</li>
             <li>Clean, ready-to-use finished garden</li>
           </ul>
-          <span className="included-tag">Part of main service</span>
+          <span className="included-tag">Part of Service</span>
         </div>
       </article>
 
@@ -59,7 +59,7 @@ export default function Services() {
             <li>Fruit plants selected for rooftop conditions</li>
             <li>Proper spacing & plantation method</li>
           </ul>
-          <span className="included-tag">Part of main service</span>
+          <span className="included-tag">Part of Service</span>
         </div>
       </article>
 
@@ -73,7 +73,7 @@ export default function Services() {
             <li>Space-efficient arrangement on terrace</li>
             <li>Durable, practical container selection</li>
           </ul>
-          <span className="included-tag">Part of main service</span>
+          <span className="included-tag">Part of Service</span>
         </div>
       </article>
 
@@ -87,7 +87,7 @@ export default function Services() {
             <li>Natural nutrients for healthy roots</li>
             <li>Light, well-draining rooftop soil mix</li>
           </ul>
-          <span className="included-tag">Part of main service</span>
+          <span className="included-tag">Part of Service</span>
         </div>
       </article>
 
@@ -101,7 +101,7 @@ export default function Services() {
             <li>Drainage paths to protect structure</li>
             <li>Guidance to avoid water damage</li>
           </ul>
-          <span className="included-tag">Part of main service</span>
+          <span className="included-tag">Part of Service</span>
         </div>
       </article>
 
@@ -115,7 +115,7 @@ export default function Services() {
             <li>Space-saving vertical planting systems</li>
             <li>Lightweight, secure installations</li>
           </ul>
-          <span className="included-tag">Part of main service</span>
+          <span className="included-tag">Part of Service</span>
         </div>
       </article>
 
@@ -129,7 +129,7 @@ export default function Services() {
             <li>Decorative accents for evening use</li>
             <li>Safe placement around plants & paths</li>
           </ul>
-          <span className="included-tag">Part of main service</span>
+          <span className="included-tag">Part of Service</span>
         </div>
       </article>
 
@@ -143,7 +143,7 @@ export default function Services() {
             <li>Eco-friendly pest management guidance</li>
             <li>Safer options for home gardens</li>
           </ul>
-          <span className="included-tag">Part of main service</span>
+          <span className="included-tag">Part of Service</span>
         </div>
       </article>
 
@@ -157,7 +157,7 @@ export default function Services() {
             <li>Seasonal tips to keep garden healthy</li>
             <li>Support to maintain long-term results</li>
           </ul>
-          <span className="included-tag">Part of main service</span>
+          <span className="included-tag">Part of Service</span>
         </div>
       </article>
 
@@ -171,7 +171,7 @@ export default function Services() {
             <li>Efficient drip lines to reduce waste</li>
             <li>Consistent moisture for plant health</li>
           </ul>
-          <span className="included-tag">Part of main service</span>
+          <span className="included-tag">Part of Service</span>
         </div>
       </article>
 
@@ -185,7 +185,7 @@ export default function Services() {
             <li>Ways to reuse rainwater for plants</li>
             <li>Sustainable water-use guidance</li>
           </ul>
-          <span className="included-tag">Part of main service</span>
+          <span className="included-tag">Part of Service</span>
         </div>
       </article>
 
