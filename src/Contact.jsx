@@ -3,6 +3,10 @@ import { contactInfo } from './config';
 export default function Contact() {
   function handleSubmit(event) {
     event.preventDefault();
+    if (!contactInfo.whatsapp && !contactInfo.email) {
+      return;
+    }
+
     const data = new FormData(event.currentTarget);
     const phoneInput = event.currentTarget.elements.phone;
     const phone = data.get('phone').trim();
@@ -73,7 +77,6 @@ export default function Contact() {
       </>}
     </div>
 
-    {(contactInfo.whatsapp || contactInfo.email) && (
     <form onSubmit={handleSubmit}>
       <div className="field">
         <label htmlFor="name">Your name</label>
@@ -110,10 +113,12 @@ export default function Contact() {
         <textarea id="message" name="message" placeholder="Approximate terrace size, location, ideas or questions..." required></textarea>
       </div>
       <div className="field full">
-        <button className="btn" type="submit">Send Enquiry →</button>
+        <button className="btn" type="submit" disabled={!contactInfo.whatsapp && !contactInfo.email}>Send Enquiry →</button>
       </div>
+      {!contactInfo.whatsapp && !contactInfo.email && (
+        <p className="form-note" role="status">The enquiry form is unavailable until a WhatsApp number or email address is configured.</p>
+      )}
     </form>
-    )}
   </div>
 </section>
   );
