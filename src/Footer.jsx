@@ -9,7 +9,7 @@ export default function Footer() {
   <div className="wrap">
     <div className="footer-top">
       <div>
-        <div className="footer-brand">ROOT <span>&</span> ROOF</div>
+        <div className="footer-brand">AmritVanKunj</div>
         <p className="footer-about">Bringing nature closer to your home — one terrace at a time. Premium terrace garden design, installation and care.</p>
         {(contactInfo.whatsapp || contactInfo.instagramUrl || contactInfo.twitterUrl || contactInfo.telegramUrl || contactInfo.facebookUrl) && <div className="footer-social">
           {contactInfo.whatsapp && <a href={`https://wa.me/${contactInfo.whatsapp}`} target="_blank" rel="noopener noreferrer" title="WhatsApp" aria-label="WhatsApp">
@@ -61,7 +61,7 @@ export default function Footer() {
       </div>}
     </div>
     <div className="footer-bottom">
-      <span>© {currentYear} ROOT & ROOF. All rights reserved.</span>
+      <span>© {currentYear} AmritVanKunj. All rights reserved.</span>
       <span>Your Rooftop, Your Green Paradise.</span>
     </div>
   </div>

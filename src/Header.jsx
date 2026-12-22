@@ -1,10 +1,9 @@
 import { useEffect, useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const { pathname } = useLocation();
 
   useEffect(() => {
     const updateHeader = () => setScrolled(window.scrollY > 60);
@@ -20,7 +19,7 @@ export default function Header() {
       <div className="wrap nav">
         <Link to="/#home" className="brand" onClick={closeMenu}>
           <div className="brand-icon">🌿</div>
-          {pathname === '/' ? 'अमृतवनकुंज' : <>ROOT <span>&</span> ROOF</>}
+          AmritVanKunj
         </Link>
         <nav className={`navlinks${menuOpen ? ' open' : ''}`} id="navlinks">
           <Link to="/#home" onClick={closeMenu}>Home</Link>

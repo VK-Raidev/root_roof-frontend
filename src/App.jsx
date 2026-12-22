@@ -16,23 +16,23 @@ import NotFoundPage from './NotFound.jsx';
 import FloatingContact from './FloatingContact.jsx';
 
 const pageTitles = {
-  '/': 'ROOT & ROOF | Your Rooftop, Your Green Paradise',
-  '/about': 'About | ROOT & ROOF',
-  '/services': 'Services | ROOT & ROOF',
-  '/garden-types': 'Garden Types | ROOT & ROOF',
-  '/benefits': 'Benefits | ROOT & ROOF',
-  '/why-choose-us': 'Why Choose Us | ROOT & ROOF',
-  '/packages': 'Garden Packages | ROOT & ROOF',
-  '/gallery': 'Gallery | ROOT & ROOF',
-  '/journal': 'Garden Journal | ROOT & ROOF',
-  '/contact': 'Contact | ROOT & ROOF',
+  '/': 'AmritVanKunj | Your Rooftop, Your Green Paradise',
+  '/about': 'About | AmritVanKunj',
+  '/services': 'Services | AmritVanKunj',
+  '/garden-types': 'Garden Types | AmritVanKunj',
+  '/benefits': 'Benefits | AmritVanKunj',
+  '/why-choose-us': 'Why Choose Us | AmritVanKunj',
+  '/packages': 'Garden Packages | AmritVanKunj',
+  '/gallery': 'Gallery | AmritVanKunj',
+  '/journal': 'Garden Journal | AmritVanKunj',
+  '/contact': 'Contact | AmritVanKunj',
 };
 
 function PageEffects() {
   const { pathname, hash } = useLocation();
 
   useEffect(() => {
-    document.title = pageTitles[pathname] || 'Page not found | ROOT & ROOF';
+    document.title = pageTitles[pathname] || 'Page not found | AmritVanKunj';
     const frame = window.requestAnimationFrame(() => {
       if (hash) {
         document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: 'smooth', block: 'start' });
