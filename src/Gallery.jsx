@@ -68,17 +68,19 @@ export default function Gallery() {
       {isOpen && (
         <div className="lightbox open" role="dialog" aria-modal="true" aria-label="Gallery" onClick={(event) => { if (event.target === event.currentTarget) { setIsOpen(false); setSelectedIndex(null); } }}>
           <div className="lightbox-inner">
-            <button className="lightbox-close" type="button" onClick={() => { setIsOpen(false); setSelectedIndex(null); }} aria-label="Close">×</button>
+            <button className="service-modal-close" type="button" onClick={() => { setIsOpen(false); setSelectedIndex(null); }} aria-label="Close gallery">×</button>
             <h3>Terrace Garden Gallery</h3>
             <div className="lightbox-grid">
               {photos.map((src, index) => <img key={src + index} src={src} alt={`Terrace garden photo ${index + 1}`} loading="lazy" onClick={() => setSelectedIndex(index)} />)}
             </div>
           </div>
           {selectedPhoto && <div className="lb-full open" role="dialog" aria-modal="true" aria-label="Full size photo" onClick={(event) => { if (event.target === event.currentTarget) setSelectedIndex(null); }}>
-            <button className="lb-full-close" type="button" onClick={() => setSelectedIndex(null)} aria-label="Close full size photo">×</button>
-            <button className="photo-nav photo-nav-prev" type="button" onClick={() => setSelectedIndex((selectedIndex - 1 + photos.length) % photos.length)} aria-label="Previous photo">‹</button>
-            <img key={selectedIndex} src={selectedPhoto} alt={`Terrace garden photo ${selectedIndex + 1}`} />
-            <button className="photo-nav photo-nav-next" type="button" onClick={() => setSelectedIndex((selectedIndex + 1) % photos.length)} aria-label="Next photo">›</button>
+            <button className="service-modal-close" type="button" onClick={() => setSelectedIndex(null)} aria-label="Close full size photo">×</button>
+            <div className="lb-full-frame">
+              <button className="photo-nav photo-nav-prev" type="button" onClick={() => setSelectedIndex((selectedIndex - 1 + photos.length) % photos.length)} aria-label="Previous photo">‹</button>
+              <img key={selectedIndex} src={selectedPhoto} alt={`Terrace garden photo ${selectedIndex + 1}`} />
+              <button className="photo-nav photo-nav-next" type="button" onClick={() => setSelectedIndex((selectedIndex + 1) % photos.length)} aria-label="Next photo">›</button>
+            </div>
           </div>}
         </div>
       )}
