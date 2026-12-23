@@ -60,6 +60,11 @@ export default function Services() {
     openPopup(cards[nextIndex]);
   }, [openPopup, selectedService]);
 
+  const discussSpace = () => {
+    setSelectedService(null);
+    setIsClosing(false);
+  };
+
   useEffect(() => {
     if (!selectedService) return;
     const previousOverflow = document.body.style.overflow;
@@ -320,7 +325,7 @@ export default function Services() {
             {selectedService.points.map((point) => <li key={point}>{point}</li>)}
           </ul>
           <span className="included-tag">{selectedService.tag}</span>
-          <Link className="service-modal-cta" to="/#contact">Discuss Your Space <span aria-hidden="true">↗</span></Link>
+          <Link className="service-modal-cta" to="/contact" onClick={discussSpace}>Discuss Your Space <span aria-hidden="true">↗</span></Link>
         </div>
       </div>
     </div>
