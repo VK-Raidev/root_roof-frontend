@@ -320,7 +320,7 @@ export default function Services() {
             {selectedService.points.map((point) => <li key={point}>{point}</li>)}
           </ul>
           <span className="included-tag">{selectedService.tag}</span>
-          <Link className="service-modal-cta" to="/contact#contact">Discuss Your Space <span aria-hidden="true">↗</span></Link>
+          <Link className="service-modal-cta" to="/#contact">Discuss Your Space <span aria-hidden="true">↗</span></Link>
         </div>
       </div>
     </div>
