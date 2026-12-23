@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 
 const serviceIcons = {
   planning: <><circle cx="12" cy="12" r="8.5" /><path d="m12 3.5 2 8.5-8.5 2M12 12l5 5M12 12l4-4" /></>,
@@ -48,8 +49,16 @@ export default function Services() {
       title: card.querySelector('h3')?.textContent,
       points: Array.from(card.querySelectorAll('.service-points li'), (item) => item.textContent),
       tag: card.querySelector('.included-tag')?.textContent,
+      index: Array.from(servicesSectionRef.current.querySelectorAll('.service-card')).indexOf(card),
     });
   }, []);
+
+  const navigateService = useCallback((direction) => {
+    const cards = Array.from(servicesSectionRef.current?.querySelectorAll('.service-card') ?? []);
+    if (!cards.length || !selectedService) return;
+    const nextIndex = (selectedService.index + direction + cards.length) % cards.length;
+    openPopup(cards[nextIndex]);
+  }, [openPopup, selectedService]);
 
   useEffect(() => {
     if (!selectedService) return;
@@ -57,13 +66,15 @@ export default function Services() {
     document.body.style.overflow = 'hidden';
     const closeOnEscape = (event) => {
       if (event.key === 'Escape') closePopup();
+      if (event.key === 'ArrowLeft') navigateService(-1);
+      if (event.key === 'ArrowRight') navigateService(1);
     };
     document.addEventListener('keydown', closeOnEscape);
     return () => {
       document.body.style.overflow = previousOverflow;
       document.removeEventListener('keydown', closeOnEscape);
     };
-  }, [selectedService, closePopup]);
+  }, [selectedService, closePopup, navigateService]);
 
   useEffect(() => {
     const section = servicesSectionRef.current;
@@ -297,9 +308,11 @@ export default function Services() {
     <div className={`service-modal${isClosing ? ' closing' : ''}`} role="dialog" aria-modal="true" aria-label={selectedService.title} onClick={(event) => { if (event.target === event.currentTarget) closePopup(); }}>
       <div className="service-modal-panel">
         <button className="service-modal-close" type="button" onClick={closePopup} aria-label="Close service details">×</button>
+        <button className="service-modal-nav service-modal-prev" type="button" onClick={() => navigateService(-1)} aria-label="Previous service">‹</button>
         <div className="service-modal-image">
-          <img src={selectedService.image} alt={selectedService.imageAlt} />
+          <img key={selectedService.index} src={selectedService.image} alt={selectedService.imageAlt} />
         </div>
+        <button className="service-modal-nav service-modal-next" type="button" onClick={() => navigateService(1)} aria-label="Next service">›</button>
         <div className="service-modal-content">
           <div className="service-modal-number">{selectedService.number}</div>
           <h3>{selectedService.title}</h3>
@@ -307,6 +320,7 @@ export default function Services() {
             {selectedService.points.map((point) => <li key={point}>{point}</li>)}
           </ul>
           <span className="included-tag">{selectedService.tag}</span>
+          <Link className="service-modal-cta" to="/contact#contact">Discuss Your Space <span aria-hidden="true">↗</span></Link>
         </div>
       </div>
     </div>

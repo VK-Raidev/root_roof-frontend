@@ -21,23 +21,31 @@ const photos = [
 
 export default function Gallery() {
   const [isOpen, setIsOpen] = useState(false);
-  const [selectedPhoto, setSelectedPhoto] = useState(null);
+  const [selectedIndex, setSelectedIndex] = useState(null);
+  const selectedPhoto = selectedIndex === null ? null : photos[selectedIndex];
 
   useEffect(() => {
     if (!isOpen) return;
+    const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     const closeOnEscape = (event) => {
       if (event.key === 'Escape') {
-        if (selectedPhoto) setSelectedPhoto(null);
+        if (selectedIndex !== null) setSelectedIndex(null);
         else setIsOpen(false);
+      }
+      if (selectedIndex !== null && event.key === 'ArrowLeft') {
+        setSelectedIndex((index) => (index - 1 + photos.length) % photos.length);
+      }
+      if (selectedIndex !== null && event.key === 'ArrowRight') {
+        setSelectedIndex((index) => (index + 1) % photos.length);
       }
     };
     document.addEventListener('keydown', closeOnEscape);
     return () => {
-      document.body.style.overflow = '';
+      document.body.style.overflow = previousOverflow;
       document.removeEventListener('keydown', closeOnEscape);
     };
-  }, [isOpen, selectedPhoto]);
+  }, [isOpen, selectedIndex]);
 
   return (
     <>
@@ -47,7 +55,7 @@ export default function Gallery() {
           <h2 className="heading">A little inspiration<br />for your rooftop.</h2>
           <div className="gallery-grid" id="galleryPreview">
             {photos.slice(0, 5).map((src, index) => (
-              <button className="g-item" type="button" key={src + index} onClick={() => { setIsOpen(true); setSelectedPhoto(src); }} aria-label={`View terrace garden photo ${index + 1}`}>
+              <button className="g-item" type="button" key={src + index} onClick={() => { setIsOpen(true); setSelectedIndex(index); }} aria-label={`View terrace garden photo ${index + 1}`}>
                 <img src={src} alt={`Terrace garden inspiration ${index + 1}`} loading="lazy" />
               </button>
             ))}
@@ -58,17 +66,19 @@ export default function Gallery() {
         </div>
       </section>
       {isOpen && (
-        <div className="lightbox open" role="dialog" aria-modal="true" aria-label="Gallery" onClick={(event) => { if (event.target === event.currentTarget) { setIsOpen(false); setSelectedPhoto(null); } }}>
+        <div className="lightbox open" role="dialog" aria-modal="true" aria-label="Gallery" onClick={(event) => { if (event.target === event.currentTarget) { setIsOpen(false); setSelectedIndex(null); } }}>
           <div className="lightbox-inner">
-            <button className="lightbox-close" type="button" onClick={() => { setIsOpen(false); setSelectedPhoto(null); }} aria-label="Close">×</button>
+            <button className="lightbox-close" type="button" onClick={() => { setIsOpen(false); setSelectedIndex(null); }} aria-label="Close">×</button>
             <h3>Terrace Garden Gallery</h3>
             <div className="lightbox-grid">
-              {photos.map((src, index) => <img key={src + index} src={src} alt={`Terrace garden photo ${index + 1}`} loading="lazy" onClick={() => setSelectedPhoto(src)} />)}
+              {photos.map((src, index) => <img key={src + index} src={src} alt={`Terrace garden photo ${index + 1}`} loading="lazy" onClick={() => setSelectedIndex(index)} />)}
             </div>
           </div>
-          {selectedPhoto && <div className="lb-full open" role="dialog" aria-modal="true" aria-label="Full size photo" onClick={(event) => { if (event.target === event.currentTarget) setSelectedPhoto(null); }}>
-            <button className="lb-full-close" type="button" onClick={() => setSelectedPhoto(null)} aria-label="Close full size photo">×</button>
-            <img src={selectedPhoto} alt="Full size terrace garden" />
+          {selectedPhoto && <div className="lb-full open" role="dialog" aria-modal="true" aria-label="Full size photo" onClick={(event) => { if (event.target === event.currentTarget) setSelectedIndex(null); }}>
+            <button className="lb-full-close" type="button" onClick={() => setSelectedIndex(null)} aria-label="Close full size photo">×</button>
+            <button className="photo-nav photo-nav-prev" type="button" onClick={() => setSelectedIndex((selectedIndex - 1 + photos.length) % photos.length)} aria-label="Previous photo">‹</button>
+            <img key={selectedIndex} src={selectedPhoto} alt={`Terrace garden photo ${selectedIndex + 1}`} />
+            <button className="photo-nav photo-nav-next" type="button" onClick={() => setSelectedIndex((selectedIndex + 1) % photos.length)} aria-label="Next photo">›</button>
           </div>}
         </div>
       )}
