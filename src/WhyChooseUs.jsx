@@ -127,7 +127,11 @@ export default function WhyChooseUs() {
           <div className="diagram">📐</div>
           <strong>Customised designs</strong>
           <span>Planned for your exact space, sunlight, wind and how you want to use the terrace.</span>
-          <span className="why-card-arrow" aria-hidden="true">↓</span>
+          <span className="why-card-arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M5 12h14M13 6l6 6-6 6" />
+            </svg>
+          </span>
         </div>
       </div>
       <div className="why-card" role="button" tabIndex={0} aria-label="Affordable packages">
@@ -138,7 +142,11 @@ export default function WhyChooseUs() {
           <div className="diagram">💰</div>
           <strong>Affordable packages</strong>
           <span>Clear Basic, Premium and Luxury options so you can choose what fits your budget and goals.</span>
-          <span className="why-card-arrow" aria-hidden="true">↓</span>
+          <span className="why-card-arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M5 12h14M13 6l6 6-6 6" />
+            </svg>
+          </span>
         </div>
       </div>
       <div className="why-card" role="button" tabIndex={0} aria-label="Quality plants and materials">
@@ -149,7 +157,11 @@ export default function WhyChooseUs() {
           <div className="diagram">🌱</div>
           <strong>Quality plants & materials</strong>
           <span>Carefully selected plants, soil mixes and planters suited to rooftop conditions.</span>
-          <span className="why-card-arrow" aria-hidden="true">↓</span>
+          <span className="why-card-arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M5 12h14M13 6l6 6-6 6" />
+            </svg>
+          </span>
         </div>
       </div>
       <div className="why-card" role="button" tabIndex={0} aria-label="Space-saving solutions">
@@ -160,7 +172,11 @@ export default function WhyChooseUs() {
           <div className="diagram">📦</div>
           <strong>Space-saving solutions</strong>
           <span>Vertical gardens, smart layouts and multi-use zones that work even on compact terraces.</span>
-          <span className="why-card-arrow" aria-hidden="true">↓</span>
+          <span className="why-card-arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M5 12h14M13 6l6 6-6 6" />
+            </svg>
+          </span>
         </div>
       </div>
       <div className="why-card" role="button" tabIndex={0} aria-label="Eco-friendly approach">
@@ -171,7 +187,11 @@ export default function WhyChooseUs() {
           <div className="diagram">♻️</div>
           <strong>Eco-friendly approach</strong>
           <span>Organic practices, efficient water use and sustainable choices wherever practical.</span>
-          <span className="why-card-arrow" aria-hidden="true">↓</span>
+          <span className="why-card-arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M5 12h14M13 6l6 6-6 6" />
+            </svg>
+          </span>
         </div>
       </div>
       <div className="why-card" role="button" tabIndex={0} aria-label="Professional installation">
@@ -182,7 +202,11 @@ export default function WhyChooseUs() {
           <div className="diagram">🛠️</div>
           <strong>Professional installation</strong>
           <span>Careful setup from layout to planting so the garden is ready and the terrace stays protected.</span>
-          <span className="why-card-arrow" aria-hidden="true">↓</span>
+          <span className="why-card-arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M5 12h14M13 6l6 6-6 6" />
+            </svg>
+          </span>
         </div>
       </div>
       <div className="why-card" role="button" tabIndex={0} aria-label="Maintenance support">
@@ -193,7 +217,11 @@ export default function WhyChooseUs() {
           <div className="diagram">🌿</div>
           <strong>Maintenance support</strong>
           <span>Guidance and optional care so your garden stays healthy through the seasons.</span>
-          <span className="why-card-arrow" aria-hidden="true">↓</span>
+          <span className="why-card-arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M5 12h14M13 6l6 6-6 6" />
+            </svg>
+          </span>
         </div>
       </div>
       <div className="why-card" role="button" tabIndex={0} aria-label="Personal guidance">
@@ -204,7 +232,11 @@ export default function WhyChooseUs() {
           <div className="diagram">🤝</div>
           <strong>Personal guidance</strong>
           <span>Clear advice on plants, watering and care tailored to your terrace and lifestyle.</span>
-          <span className="why-card-arrow" aria-hidden="true">↓</span>
+          <span className="why-card-arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M5 12h14M13 6l6 6-6 6" />
+            </svg>
+          </span>
         </div>
       </div>
     </div>
