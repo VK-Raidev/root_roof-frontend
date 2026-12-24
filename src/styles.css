@@ -1340,10 +1340,31 @@ section {
   font-weight: 700;
 }
 .blog-body p {
+  position: relative;
   font-size: 0.9rem;
   color: var(--muted);
   line-height: 1.6;
   flex: 1;
+  clip-path: inset(0 0 calc(100% - 4.8em) 0);
+}
+.blog-body p::after {
+  content: "...more";
+  position: absolute;
+  top: 3.2em;
+  right: 0;
+  padding-left: 0.35em;
+  background: white;
+  color: var(--green3);
+  font-weight: 700;
+}
+.journal-modal-description {
+  color: var(--muted);
+  font-size: 0.98rem;
+  line-height: 1.7;
+}
+.blog-card:focus-visible {
+  outline: 3px solid var(--green3);
+  outline-offset: 3px;
 }
 
 /* ========== CTA ========== */
