@@ -5,7 +5,7 @@ const gardenTypes = [
     title: 'Vegetable Garden',
     image: 'https://images.unsplash.com/photo-1591857177580-dc82b9ac4e1e?auto=format&fit=crop&w=700&q=85',
     imageAlt: 'Vegetable garden on terrace',
-    highlights: ['Fresh seasonal harvests', 'Raised beds and grow bags'],
+    highlights: ['Fresh seasonal harvests'],
     points: [
       'Plan seasonal crops for a steady supply of homegrown produce.',
       'Use lightweight, well-draining soil mixes for healthy rooftop roots.',
@@ -18,7 +18,7 @@ const gardenTypes = [
     title: 'Fruit Garden',
     image: 'https://images.unsplash.com/photo-1464226184884-fa280b87c399?auto=format&fit=crop&w=700&q=85',
     imageAlt: 'Fruit plants and trees',
-    highlights: ['Compact fruiting plants', 'A long-term edible garden'],
+    highlights: ['Compact fruiting plants'],
     points: [
       'Choose dwarf and container-friendly varieties suited to your terrace.',
       'Give fruiting plants enough sun, root space and seasonal feeding.',
@@ -31,7 +31,7 @@ const gardenTypes = [
     title: 'Flower Garden',
     image: 'https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=700&q=85',
     imageAlt: 'Colourful flower garden',
-    highlights: ['Colour through the seasons', 'Flowers that attract pollinators'],
+    highlights: ['Colour through the seasons'],
     points: [
       'Layer flowering plants by height, colour and blooming season.',
       'Combine annuals and perennials for changing colour with less replanting.',
@@ -44,7 +44,7 @@ const gardenTypes = [
     title: 'Herbal & Medicinal',
     image: 'https://images.unsplash.com/photo-1515150144380-bca9f1650ed9?auto=format&fit=crop&w=700&q=85',
     imageAlt: 'Herbal and medicinal plants',
-    highlights: ['Fresh herbs close at hand', 'Simple, useful planting'],
+    highlights: ['Fresh herbs close at hand'],
     points: [
       'Group useful herbs in easy-to-reach containers.',
       'Choose plants that suit local light and seasonal conditions.',
@@ -57,7 +57,7 @@ const gardenTypes = [
     title: 'Kitchen Garden',
     image: 'https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=700&q=85',
     imageAlt: 'Kitchen garden setup',
-    highlights: ['Everyday herbs and greens', 'Easy-to-reach planters'],
+    highlights: ['Everyday herbs and greens'],
     points: [
       'Keep frequently used herbs and greens within easy reach.',
       'Plan quick-growing crops in small, manageable containers.',
@@ -70,7 +70,7 @@ const gardenTypes = [
     title: 'Vertical Garden',
     image: 'https://images.unsplash.com/photo-1598902108854-10e335adac99?auto=format&fit=crop&w=700&q=85',
     imageAlt: 'Vertical green wall',
-    highlights: ['Make use of walls and railings', 'Greenery for compact spaces'],
+    highlights: ['Make use of walls and railings'],
     points: [
       'Use modular systems to bring planting onto suitable walls and railings.',
       'Select lightweight planters and secure fixings for rooftop conditions.',
@@ -83,7 +83,7 @@ const gardenTypes = [
     title: 'Luxury Terrace Garden',
     image: 'https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format&fit=crop&w=700&q=85',
     imageAlt: 'Luxury terrace garden',
-    highlights: ['A refined outdoor retreat', 'Planting with seating and lighting'],
+    highlights: ['A refined outdoor retreat'],
     points: [
       'Bring planting, seating and circulation together in a considered layout.',
       'Use layered greenery, statement planters and coordinated finishes.',
@@ -96,7 +96,7 @@ const gardenTypes = [
     title: 'Minimalist Green Garden',
     image: 'https://images.unsplash.com/photo-1558904541-efa843a96f01?auto=format&fit=crop&w=700&q=85',
     imageAlt: 'Minimalist green garden',
-    highlights: ['A calm, uncluttered layout', 'Simple plants and easy care'],
+    highlights: ['A calm, uncluttered layout'],
     points: [
       'Use a restrained plant palette and repeat forms for a calm look.',
       'Keep clear paths and open space around a few considered planters.',
@@ -170,6 +170,11 @@ export default function GardenTypes() {
                 <ul className="type-card-highlights">
                   {garden.highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}
                 </ul>
+                <span className="type-card-open-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M5 12h14M13 6l6 6-6 6" />
+                  </svg>
+                </span>
               </div>
             </article>
           ))}

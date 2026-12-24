@@ -943,7 +943,7 @@ section {
   position: absolute;
   bottom: 18px;
   left: 18px;
-  right: 18px;
+  right: 62px;
   z-index: 2;
 }
 .type-card-content > span {
@@ -965,6 +965,29 @@ section {
   color: var(--lime);
   font-weight: 800;
   margin-right: 7px;
+}
+.type-card-open-icon {
+  position: absolute;
+  right: -44px;
+  bottom: 0;
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border: 1px solid rgba(255,255,255,0.65);
+  border-radius: 50%;
+  background: rgba(255,255,255,0.14);
+  color: white;
+  transition: background 0.25s ease, color 0.25s ease, transform 0.25s ease;
+}
+.type-card-open-icon svg {
+  width: 16px;
+  height: 16px;
+}
+.type-card:hover .type-card-open-icon {
+  transform: translateX(2px);
+  background: var(--lime);
+  color: var(--green);
 }
 .garden-modal-best {
   margin-bottom: 4px;
