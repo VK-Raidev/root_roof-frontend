@@ -1,4 +1,3 @@
-import { Link } from 'react-router-dom';
 import { contactInfo } from './config';
 
 const socialLinks = [
@@ -50,13 +49,13 @@ export default function FloatingContact() {
           <span className="floating-contact-label" aria-hidden="true">{name}</span>
         </a>
       ))}
-      <Link to="/#contact" className="floating-contact-link enquiry" aria-label="Send an enquiry">
+      <a href="#contact" className="floating-contact-link enquiry" aria-label="Send an enquiry">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
           <path d="M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z" />
           <path d="m22 7-10 7L2 7" />
         </svg>
         <span className="floating-contact-label" aria-hidden="true">Enquiry</span>
-      </Link>
+      </a>
     </aside>
   );
 }

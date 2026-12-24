@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
 
 const serviceIcons = {
   planning: <><circle cx="12" cy="12" r="8.5" /><path d="m12 3.5 2 8.5-8.5 2M12 12l5 5M12 12l4-4" /></>,
@@ -325,7 +324,7 @@ export default function Services() {
             {selectedService.points.map((point) => <li key={point}>{point}</li>)}
           </ul>
           <span className="included-tag">{selectedService.tag}</span>
-          <Link className="service-modal-cta" to="/contact" onClick={discussSpace}>Discuss Your Space <span aria-hidden="true">↗</span></Link>
+          <a className="service-modal-cta" href="#contact" onClick={discussSpace}>Discuss Your Space <span aria-hidden="true">↗</span></a>
         </div>
       </div>
     </div>

@@ -1,4 +1,3 @@
-import { Link } from 'react-router-dom';
 import { contactInfo } from './config';
 
 const currentYear = new Date().getFullYear();
@@ -32,23 +31,23 @@ export default function Footer() {
       <div>
         <h4>Quick Links</h4>
         <div className="footer-links">
-          <Link to="/#home">Home</Link>
-          <Link to="/#about">About</Link>
-          <Link to="/#services">Services</Link>
-          <Link to="/#packages">Packages</Link>
-          <Link to="/#gallery">Gallery</Link>
-          <Link to="/#journal">Garden Journal</Link>
-          <Link to="/#contact">Contact</Link>
+          <a href="#home">Home</a>
+          <a href="#about">About</a>
+          <a href="#services">Services</a>
+          <a href="#packages">Packages</a>
+          <a href="#gallery">Gallery</a>
+          <a href="#journal">Garden Journal</a>
+          <a href="#contact">Contact</a>
         </div>
       </div>
       <div>
         <h4>Services</h4>
         <div className="footer-links">
-          <Link to="/#services">Garden Design</Link>
-          <Link to="/#services">Installation</Link>
-          <Link to="/#types">Garden Types</Link>
-          <Link to="/#benefits">Garden Benefits</Link>
-          <Link to="/#why">Why Choose Us</Link>
+          <a href="#services">Garden Design</a>
+          <a href="#services">Installation</a>
+          <a href="#types">Garden Types</a>
+          <a href="#benefits">Garden Benefits</a>
+          <a href="#why">Why Choose Us</a>
         </div>
       </div>
       {(contactInfo.phone || contactInfo.email || contactInfo.city) && <div>

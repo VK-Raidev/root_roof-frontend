@@ -1,5 +1,3 @@
-import { Link } from 'react-router-dom';
-
 export default function About() {
   return (
     <section id="about">
@@ -24,7 +22,7 @@ export default function About() {
         <div className="check-item"><span className="check-icon">✓</span> Beautiful plant arrangements</div>
         <div className="check-item"><span className="check-icon">✓</span> Sustainable water management</div>
       </div>
-      <Link to="/#contact" className="btn">Discuss Your Space →</Link>
+      <a href="#contact" className="btn">Discuss Your Space →</a>
     </div>
   </div>
 </section>

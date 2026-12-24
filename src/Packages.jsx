@@ -1,5 +1,3 @@
-import { Link } from 'react-router-dom';
-
 export default function Packages() {
   return (
     <section className="packages" id="packages">
@@ -20,7 +18,7 @@ export default function Packages() {
           <li>Basic soil preparation & planting guidance</li>
           <li>Simple drainage considerations</li>
         </ul>
-        <Link to="/#contact" className="btn">Enquire Now →</Link>
+        <a href="#contact" className="btn">Enquire Now →</a>
       </div>
       <div className="package featured">
         <small>MOST POPULAR</small>
@@ -35,7 +33,7 @@ export default function Packages() {
           <li>Better use of vertical / side spaces</li>
           <li>Stronger focus on looks + productivity</li>
         </ul>
-        <Link to="/#contact" className="btn">Enquire Now →</Link>
+        <a href="#contact" className="btn">Enquire Now →</a>
       </div>
       <div className="package">
         <small>COMPLETE EXPERIENCE</small>
@@ -50,7 +48,7 @@ export default function Packages() {
           <li><strong>Rooftop damping / waterproofing focus</strong></li>
           <li>Higher-end finishes and finishing details</li>
         </ul>
-        <Link to="/#contact" className="btn">Enquire Now →</Link>
+        <a href="#contact" className="btn">Enquire Now →</a>
       </div>
     </div>
     <p className="package-note">Final scope and pricing are customised after a site assessment of your terrace, needs and budget.</p>

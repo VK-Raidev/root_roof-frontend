@@ -1,5 +1,3 @@
-import { Link } from 'react-router-dom';
-
 export default function Hero() {
   return (
     <section className="hero" id="home">
@@ -9,8 +7,8 @@ export default function Hero() {
       <h1>मिट्टी का अमृत,<br />प्रकृति का उपहार।</h1>
       <p>Transform unused terrace space into a beautiful, productive and peaceful garden. From natural design to complete installation — we bring your green vision to life.</p>
       <div className="hero-actions">
-        <Link to="/#contact" className="btn">Let’s Transform Your Terrace →</Link>
-        <Link to="/#services" className="btn btn-outline">Explore Services</Link>
+        <a href="#contact" className="btn">Let’s Transform Your Terrace →</a>
+        <a href="#services" className="btn btn-outline">Explore Services</a>
       </div>
     </div>
   </div>

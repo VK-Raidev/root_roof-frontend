@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
 
 const gardenTypes = [
   {
@@ -202,9 +201,9 @@ export default function GardenTypes() {
                 <strong>Best suited for</strong>
                 <p>{selectedGarden.bestFor}</p>
               </div>
-              <Link className="service-modal-cta" to="/contact" onClick={() => { setSelectedIndex(null); setIsClosing(false); }}>
+              <a className="service-modal-cta" href="#contact" onClick={() => { setSelectedIndex(null); setIsClosing(false); }}>
                 Discuss Your Garden <span aria-hidden="true">↗</span>
-              </Link>
+              </a>
             </div>
           </div>
         </div>
