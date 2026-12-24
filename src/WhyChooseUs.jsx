@@ -1,5 +1,56 @@
 import { useEffect, useRef, useState } from 'react';
 
+const whyChoosePoints = {
+  'Customised designs': [
+    'Planned for your exact space, sunlight, wind and how you want to use the terrace.',
+    'Terrace dimensions and practical access shape a layout that fits your home.',
+    'Planting zones are arranged around sun, shade and exposure to wind.',
+    'Paths, seating and growing areas are balanced for comfortable everyday use.',
+  ],
+  'Affordable packages': [
+    'Clear Basic, Premium and Luxury options so you can choose what fits your budget and goals.',
+    'Compare package scopes to find the right balance of essentials and upgrades.',
+    'Prioritise plants, planters and features that matter most to your garden.',
+    'Final recommendations are tailored to your terrace and budget.',
+  ],
+  'Quality plants & materials': [
+    'Carefully selected plants, soil mixes and planters suited to rooftop conditions.',
+    'Plant choices account for local climate, sunlight and rooftop wind exposure.',
+    'Lightweight, well-draining growing mixes help support healthy roots.',
+    'Durable planters are matched to plant size and the available terrace space.',
+  ],
+  'Space-saving solutions': [
+    'Vertical gardens, smart layouts and multi-use zones that work even on compact terraces.',
+    'Walls and railings can add growing space when they are suitable and secure.',
+    'Tiered planters make room for more greenery without crowding the floor.',
+    'Clear paths and flexible zones keep a small terrace practical to use.',
+  ],
+  'Eco-friendly approach': [
+    'Organic practices, efficient water use and sustainable choices wherever practical.',
+    'Compost and natural growing methods support healthy soil and plants.',
+    'Water-wise layouts and drip irrigation help reduce unnecessary water use.',
+    'Pollinator-friendly plants and reusable materials encourage a greener space.',
+  ],
+  'Professional installation': [
+    'Careful setup from layout to planting so the garden is ready and the terrace stays protected.',
+    'Planters and growing zones are placed according to the agreed terrace layout.',
+    'Drainage and waterproofing considerations help protect the rooftop.',
+    'Plants are installed with suitable growing media and spacing for healthy establishment.',
+  ],
+  'Maintenance support': [
+    'Guidance and optional care so your garden stays healthy through the seasons.',
+    'Seasonal advice helps adjust watering and plant care as conditions change.',
+    'Pruning, feeding and pest checks support steady, healthy growth.',
+    'Practical troubleshooting helps you respond to common plant-care issues.',
+  ],
+  'Personal guidance': [
+    'Clear advice on plants, watering and care tailored to your terrace and lifestyle.',
+    'Get plant recommendations that match the light and conditions on your terrace.',
+    'Simple watering and feeding guidance makes ongoing care easier.',
+    'Seasonal tips help you adapt your garden as your needs or weather change.',
+  ],
+};
+
 export default function WhyChooseUs() {
   const sectionRef = useRef(null);
   const [photos, setPhotos] = useState([]);
@@ -14,12 +65,16 @@ export default function WhyChooseUs() {
       const card = target.closest('.why-card');
       const image = card?.querySelector('.why-card-img img');
       if (!image) return;
-      const nextPhotos = Array.from(section.querySelectorAll('.why-card-img img'), (item) => ({
-        src: item.src,
-        alt: item.alt,
-        title: item.closest('.why-card')?.querySelector('.why-card-body strong')?.textContent,
-        description: item.closest('.why-card')?.querySelector('.why-card-body > span')?.textContent,
-      }));
+      const nextPhotos = Array.from(section.querySelectorAll('.why-card-img img'), (item) => {
+        const itemCard = item.closest('.why-card');
+        const title = itemCard?.querySelector('.why-card-body strong')?.textContent;
+        return {
+          src: item.src,
+          alt: item.alt,
+          title,
+          points: whyChoosePoints[title] ?? [],
+        };
+      });
       setPhotos(nextPhotos);
       setSelectedIndex(nextPhotos.findIndex((item) => item.src === image.src && item.alt === image.alt));
     };
@@ -72,6 +127,7 @@ export default function WhyChooseUs() {
           <div className="diagram">📐</div>
           <strong>Customised designs</strong>
           <span>Planned for your exact space, sunlight, wind and how you want to use the terrace.</span>
+          <span className="why-card-arrow" aria-hidden="true">↓</span>
         </div>
       </div>
       <div className="why-card" role="button" tabIndex={0} aria-label="Affordable packages">
@@ -82,6 +138,7 @@ export default function WhyChooseUs() {
           <div className="diagram">💰</div>
           <strong>Affordable packages</strong>
           <span>Clear Basic, Premium and Luxury options so you can choose what fits your budget and goals.</span>
+          <span className="why-card-arrow" aria-hidden="true">↓</span>
         </div>
       </div>
       <div className="why-card" role="button" tabIndex={0} aria-label="Quality plants and materials">
@@ -92,6 +149,7 @@ export default function WhyChooseUs() {
           <div className="diagram">🌱</div>
           <strong>Quality plants & materials</strong>
           <span>Carefully selected plants, soil mixes and planters suited to rooftop conditions.</span>
+          <span className="why-card-arrow" aria-hidden="true">↓</span>
         </div>
       </div>
       <div className="why-card" role="button" tabIndex={0} aria-label="Space-saving solutions">
@@ -102,6 +160,7 @@ export default function WhyChooseUs() {
           <div className="diagram">📦</div>
           <strong>Space-saving solutions</strong>
           <span>Vertical gardens, smart layouts and multi-use zones that work even on compact terraces.</span>
+          <span className="why-card-arrow" aria-hidden="true">↓</span>
         </div>
       </div>
       <div className="why-card" role="button" tabIndex={0} aria-label="Eco-friendly approach">
@@ -112,6 +171,7 @@ export default function WhyChooseUs() {
           <div className="diagram">♻️</div>
           <strong>Eco-friendly approach</strong>
           <span>Organic practices, efficient water use and sustainable choices wherever practical.</span>
+          <span className="why-card-arrow" aria-hidden="true">↓</span>
         </div>
       </div>
       <div className="why-card" role="button" tabIndex={0} aria-label="Professional installation">
@@ -122,6 +182,7 @@ export default function WhyChooseUs() {
           <div className="diagram">🛠️</div>
           <strong>Professional installation</strong>
           <span>Careful setup from layout to planting so the garden is ready and the terrace stays protected.</span>
+          <span className="why-card-arrow" aria-hidden="true">↓</span>
         </div>
       </div>
       <div className="why-card" role="button" tabIndex={0} aria-label="Maintenance support">
@@ -132,6 +193,7 @@ export default function WhyChooseUs() {
           <div className="diagram">🌿</div>
           <strong>Maintenance support</strong>
           <span>Guidance and optional care so your garden stays healthy through the seasons.</span>
+          <span className="why-card-arrow" aria-hidden="true">↓</span>
         </div>
       </div>
       <div className="why-card" role="button" tabIndex={0} aria-label="Personal guidance">
@@ -142,6 +204,7 @@ export default function WhyChooseUs() {
           <div className="diagram">🤝</div>
           <strong>Personal guidance</strong>
           <span>Clear advice on plants, watering and care tailored to your terrace and lifestyle.</span>
+          <span className="why-card-arrow" aria-hidden="true">↓</span>
         </div>
       </div>
     </div>
@@ -156,7 +219,9 @@ export default function WhyChooseUs() {
           <button className="photo-nav photo-nav-next" type="button" onClick={() => setSelectedIndex((selectedIndex + 1) % photos.length)} aria-label="Next photo">›</button>
           <div className="why-photo-content">
             <strong>{selectedPhoto.title}</strong>
-            <p>{selectedPhoto.description}</p>
+            <ul className="why-photo-points">
+              {selectedPhoto.points.map((point) => <li key={point}>{point}</li>)}
+            </ul>
           </div>
         </div>
       </div>
